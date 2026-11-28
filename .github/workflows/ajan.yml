@@ -1,0 +1,22 @@
+name: Otonom Uretim Ajani
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  uretim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mirrajabi/aider-github-action@v1.1.0
+        with:
+          api_key_env_name: GEMINI_API_KEY
+          api_key_env_value: ${{ secrets.GEMINI_API_KEY }}
+          model: gemini/gemini-2.5-flash
+          branch: main
+          aider_args: >
+            --yes
+            --message "Kullanicinin acmis oldugu su gorevi yerine getir: '${{ github.event.issue.title }} - ${{ github.event.issue.body }}'.
+            Eger bir dijital urun istendiyse 'urunler/' klasorune olustur.
+            Eger web sayfasi istendiyse veya urun eklendiyse ana dizindeki 'index.html' dosyasini modern ve sik bir sekilde olustur veya guncelle."
