@@ -9,6 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Baslangic Dosyalarini Hazirla
+        run: |
+          mkdir -p urunler
+          touch index.html urunler/urun1.html
       - uses: mirrajabi/aider-github-action@v1.1.0
         with:
           api_key_env_name: GEMINI_API_KEY
@@ -17,6 +21,5 @@ jobs:
           branch: main
           aider_args: >
             --yes
-            --message "Kullanicinin acmis oldugu su gorevi yerine getir: '${{ github.event.issue.title }} - ${{ github.event.issue.body }}'.
-            Eger bir dijital urun istendiyse 'urunler/' klasorune olustur.
-            Eger web sayfasi istendiyse veya urun eklendiyse ana dizindeki 'index.html' dosyasini modern ve sik bir sekilde olustur veya guncelle."
+            --message "index.html ve urunler/urun1.html dosyalarinin icini doldur. Kullanicinin istegi: '${{ github.event.issue.title }} - ${{ github.event.issue.body }}'. index.html modern bir satis sayfasi olsun, urunler/urun1.html ise kullanilabilir bir dijital urun olsun."
+            index.html urunler/urun1.html
