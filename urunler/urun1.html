@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance & Proje Fiyat Hesaplama Aracı | DigiStore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2 text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        <span class="text-sm font-semibold">Mağazaya Dön</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          ● Aktif Dijital Ürün
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+    <!-- Header Title -->
+    <div class="mb-10 text-center max-w-2xl mx-auto">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Proje & Freelance Fiyat Hesaplayıcı
+      </h1>
+      <p class="mt-3 text-slate-400 text-sm sm:text-base">
+        Maliyetlerinizi, çalışma sürelerinizi, vergi ve kâr marjınızı girerek müşterinize sunabileceğiniz en karlı ve net teklif tutarını hesaplayın.
+      </p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Calculator Inputs Form -->
+      <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800/90 rounded-3xl p-6 sm:p-8 shadow-xl backdrop-blur-sm space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+            Parametreleri Girin
+          </h2>
+          <button id="btnReset" class="text-xs text-slate-400 hover:text-rose-400 transition">Sıfırla</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Hourly Rate -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Hedef Saatlik Ücret (₺)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">₺</span>
+              <input type="number" id="hourlyRate" value="650" min="0" class="w-full pl-9 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">1 saatlik emeğinizin karşılığı.</p>
+          </div>
+
+          <!-- Estimated Hours -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Tahmini Çalışma Süresi (Saat)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">⏱</span>
+              <input type="number" id="estimatedHours" value="40" min="1" class="w-full pl-9 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Projenin tamamlanacağı toplam saat.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Direct Expenses -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Ek Giderler / Lisanslar (₺)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">₺</span>
+              <input type="number" id="expenses" value="1200" min="0" class="w-full pl-9 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Sunucu, eklenti, asset ve kütüphane giderleri.</p>
+          </div>
+
+          <!-- Revision Buffer % -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Revizyon & Risk Payı (%)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">%</span>
+              <input type="number" id="revisionBuffer" value="15" min="0" max="100" class="w-full pl-9 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Olası ek istekler için eklenen zaman tamponu.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Profit Margin % -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Hedef Kâr Marjı (%)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">%</span>
+              <input type="number" id="profitMargin" value="25" min="0" max="100" class="w-full pl-9 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Şirket/iş büyümesi için kâr hedefi.</p>
+          </div>
+
+          <!-- Tax Rate % -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Vergi Oranı (KDV / Stopaj vb.) (%)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-bold">%</span>
+              <input type="number" id="taxRate" value="20" min="0" max="100" class="w-full pl-9 pr-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-white font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none transition">
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Yasal vergi kesintisi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="lg:col-span-5 bg-gradient-to-b from-indigo-950/40 via-slate-900 to-slate-950 border border-indigo-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <span class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Teklif Özeti</span>
+        <h3 class="text-xl font-bold text-white mt-1">Önerilen Toplam Proje Fiyatı</h3>
+
+        <div class="my-6 p-5 rounded-2xl bg-indigo-950/50 border border-indigo-500/30 flex flex-col items-center justify-center text-center">
+          <span class="text-xs text-indigo-300 font-medium">MÜŞTERİYE SUNULACAK NİHAİ FİYAT</span>
+          <span id="totalPrice" class="text-4xl sm:text-5xl font-black text-white tracking-tight mt-2">₺0</span>
+          <span id="pricePerHourNet" class="text-xs text-slate-400 mt-2 font-medium">Efektif saatlik: ₺0</span>
+        </div>
+
+        <!-- Breakdown List -->
+        <div class="space-y-3 text-sm border-t border-slate-800 pt-4">
+          <div class="flex justify-between text-slate-400">
+            <span>İşçilik Tutarı (Baz):</span>
+            <span id="breakdownLabor" class="font-medium text-slate-200">₺0</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Revizyon / Risk Payı Tutarı:</span>
+            <span id="breakdownBuffer" class="font-medium text-slate-200">₺0</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Doğrudan Lisans & Giderler:</span>
+            <span id="breakdownExpenses" class="font-medium text-slate-200">₺0</span>
+          </div>
+          <div class="flex justify-between text-indigo-300 font-semibold">
+            <span>Hedef Net Kâr:</span>
+            <span id="breakdownProfit">₺0</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Hesaplanan Vergi:</span>
+            <span id="breakdownTax" class="font-medium text-slate-200">₺0</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 space-y-3">
+          <button id="btnCopy" class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-white transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+            </svg>
+            <span id="copyBtnText">Teklif Özetini Kopyala</span>
+          </button>
+          <button onclick="window.print()" class="w-full py-3 px-4 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-300 font-medium text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            Yazdır / PDF Olarak Kaydet
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-600">
+    DigiStore Ürün Serisi — Akıllı Fiyat Hesaplayıcı v1.0
+  </footer>
+
+  <script>
+    // Calculation Logic
+    const hourlyRateInput = document.getElementById('hourlyRate');
+    const estimatedHoursInput = document.getElementById('estimatedHours');
+    const expensesInput = document.getElementById('expenses');
+    const revisionBufferInput = document.getElementById('revisionBuffer');
+    const profitMarginInput = document.getElementById('profitMargin');
+    const taxRateInput = document.getElementById('taxRate');
+
+    const totalPriceEl = document.getElementById('totalPrice');
+    const pricePerHourNetEl = document.getElementById('pricePerHourNet');
+    const breakdownLaborEl = document.getElementById('breakdownLabor');
+    const breakdownBufferEl = document.getElementById('breakdownBuffer');
+    const breakdownExpensesEl = document.getElementById('breakdownExpenses');
+    const breakdownProfitEl = document.getElementById('breakdownProfit');
+    const breakdownTaxEl = document.getElementById('breakdownTax');
+    const btnCopy = document.getElementById('btnCopy');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const btnReset = document.getElementById('btnReset');
+
+    const formatCurrency = (val) => {
+      return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(val);
+    };
+
+    function calculate() {
+      const rate = parseFloat(hourlyRateInput.value) || 0;
+      const hours = parseFloat(estimatedHoursInput.value) || 0;
+      const expenses = parseFloat(expensesInput.value) || 0;
+      const bufferPct = parseFloat(revisionBufferInput.value) || 0;
+      const profitPct = parseFloat(profitMarginInput.value) || 0;
+      const taxPct = parseFloat(taxRateInput.value) || 0;
+
+      const baseLabor = rate * hours;
+      const bufferCost = baseLabor * (bufferPct / 100);
+      const subtotalLaborAndBuffer = baseLabor + bufferCost;
+      const costBasis = subtotalLaborAndBuffer + expenses;
+      
+      const profit = costBasis * (profitPct / 100);
+      const preTaxTotal = costBasis + profit;
+      const taxAmount = preTaxTotal * (taxPct / 100);
+      const grandTotal = preTaxTotal + taxAmount;
+
+      const effectiveHourly = hours > 0 ? (grandTotal / hours) : 0;
+
+      totalPriceEl.textContent = formatCurrency(grandTotal);
+      pricePerHourNetEl.textContent = `Efektif saatlik: ${formatCurrency(effectiveHourly)}`;
+      breakdownLaborEl.textContent = formatCurrency(baseLabor);
+      breakdownBufferEl.textContent = formatCurrency(bufferCost);
+      breakdownExpensesEl.textContent = formatCurrency(expenses);
+      breakdownProfitEl.textContent = `+ ${formatCurrency(profit)}`;
+      breakdownTaxEl.textContent = `+ ${formatCurrency(taxAmount)}`;
+
+      return {
+        grandTotal,
+        baseLabor,
+        bufferCost,
+        expenses,
+        profit,
+        taxAmount,
+        hours
+      };
+    }
+
+    [hourlyRateInput, estimatedHoursInput, expensesInput, revisionBufferInput, profitMarginInput, taxRateInput].forEach(input => {
+      input.addEventListener('input', calculate);
+    });
+
+    btnReset.addEventListener('click', () => {
+      hourlyRateInput.value = 650;
+      estimatedHoursInput.value = 40;
+      expensesInput.value = 1200;
+      revisionBufferInput.value = 15;
+      profitMarginInput.value = 25;
+      taxRateInput.value = 20;
+      calculate();
+    });
+
+    btnCopy.addEventListener('click', () => {
+      const res = calculate();
+      const text = `--- PROJE VE FİYAT TEKLİFİ ÖZETİ ---
+Tahmini Süre: ${res.hours} saat
+Temel İşçilik: ${formatCurrency(res.baseLabor)}
+Revizyon / Risk Payı: ${formatCurrency(res.bufferCost)}
+Lisans / Ekstra Giderler: ${formatCurrency(res.expenses)}
+Kâr Payı: ${formatCurrency(res.profit)}
+Vergi: ${formatCurrency(res.taxAmount)}
+------------------------------------
+TOPLAM TEKLİF BEDELİ: ${formatCurrency(res.grandTotal)}
+(DigiStore Proje Hesaplama Aracı ile oluşturulmuştur)`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtnText.textContent = "Kopyalandı! ✓";
+        setTimeout(() => {
+          copyBtnText.textContent = "Teklif Özetini Kopyala";
+        }, 2000);
+      });
+    });
+
+    // Run initial calculation
+    calculate();
+  </script>
+</body>
+</html>

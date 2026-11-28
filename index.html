@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiStore | Yeni Nesil Dijital Ürünler & Araçlar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 backdrop-blur-md sticky top-0 z-50 bg-slate-950/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <span class="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-indigo-300">
+          DigiStore
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#urunler" class="hover:text-white transition-colors">Ürünler</a>
+        <a href="#ozellikler" class="hover:text-white transition-colors">Özellikler</a>
+        <a href="#hakkimizda" class="hover:text-white transition-colors">Hakkımızda</a>
+        <a href="#iletisim" class="hover:text-white transition-colors">İletişim</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="#urunler" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm transition-all duration-200 shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50">
+          Ürünleri İncele
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-20 pb-24 lg:pt-32 lg:pb-36">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(99,102,241,0.25),rgba(255,255,255,0))]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs sm:text-sm font-semibold mb-8">
+        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+        Dijital Verimlilik Araçları Yayında
+      </div>
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
+        İşinizi Hızlandıracak <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">Akıllı Dijital Ürünler</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Freelancerlar, ajanslar ve girişimciler için özel olarak kodlanmış hazır dijital araçlar, şablonlar ve akıllı hesaplama çözümleri.
+      </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#urunler" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2">
+          Hemen Keşfet
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <a href="urunler/urun1.html" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-slate-700 hover:border-slate-600 hover:bg-slate-900/60 text-slate-300 font-semibold transition flex items-center justify-center gap-2">
+          Canlı Aracı Dene
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="urunler" class="py-20 bg-slate-900/40 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-indigo-400 font-semibold tracking-wider uppercase text-sm">Mağaza Kataloğu</span>
+          <h2 class="text-3xl font-bold tracking-tight text-white mt-1">Öne Çıkan Dijital Ürünler</h2>
+        </div>
+        <p class="text-slate-400 text-sm mt-3 md:mt-0 max-w-sm">
+          Tüm ürünlerimiz anında erişilebilir, tarayıcıda çalışan ve kuruluma ihtiyaç duymayan profesyonel araçlardır.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Product 1 (Active Interactive Tool) -->
+        <div class="rounded-3xl border border-indigo-500/30 bg-gradient-to-b from-slate-900 to-slate-950 p-6 flex flex-col justify-between hover:border-indigo-500/60 transition duration-300 relative group shadow-2xl shadow-indigo-950/40">
+          <div class="absolute -top-3.5 right-6 px-3 py-1 bg-gradient-to-r from-indigo-500 to-violet-500 text-xs font-bold uppercase rounded-full tracking-wider text-white shadow-md">
+            Çok Satan Ürün
+          </div>
+
+          <div>
+            <div class="h-48 w-full rounded-2xl bg-indigo-950/40 border border-indigo-900/50 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden group-hover:border-indigo-500/40 transition">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center mb-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <span class="text-xs font-medium uppercase tracking-widest text-indigo-400">İnteraktif Web Uygulaması</span>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="flex text-amber-400 text-xs">★★★★★</div>
+                <span class="text-xs text-slate-400">(4.9/5 - 148 Değerlendirme)</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-indigo-300 transition">
+                Freelance & Proje Fiyat Hesaplama Aracı
+              </h3>
+              <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+                Çalışma saatleri, maliyetler, vergiler ve kâr marjını hesaplayarak projeniz için en karlı ve doğru teklif fiyatını anında belirleyen akıllı simülatör.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Anında Kullanım</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">PDF Dışa Aktarma</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Tüm Cihazlarla Uyumlu</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-800/80 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 line-through">₺699</span>
+              <div class="text-2xl font-black text-white">₺349 <span class="text-xs text-emerald-400 font-semibold">%50 İndirim</span></div>
+            </div>
+            <a href="urunler/urun1.html" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm transition flex items-center gap-2 shadow-lg shadow-indigo-600/30">
+              Ürünü Aç
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Placeholder Product 2 -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900/30 p-6 flex flex-col justify-between opacity-85 hover:opacity-100 transition">
+          <div>
+            <div class="h-48 w-full rounded-2xl bg-slate-800/50 border border-slate-700/50 flex flex-col items-center justify-center p-6 text-center">
+              <svg class="w-12 h-12 text-slate-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+              </svg>
+              <span class="text-xs uppercase font-medium text-slate-500">Notion Sistemi</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-bold text-white">Agency OS: Ajans Yönetim Şablonu</h3>
+              <p class="mt-3 text-slate-400 text-sm">
+                Tüm müşteri süreçlerinizi, faturalarınızı ve görevlerinizi organize edebileceğiniz komple Notion çalışma alanı.
+              </p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-2xl font-bold text-white">₺490</span>
+            <span class="px-4 py-2 rounded-xl bg-slate-800 text-slate-400 text-sm font-semibold cursor-not-allowed">Yakında</span>
+          </div>
+        </div>
+
+        <!-- Placeholder Product 3 -->
+        <div class="rounded-3xl border border-slate-800 bg-slate-900/30 p-6 flex flex-col justify-between opacity-85 hover:opacity-100 transition">
+          <div>
+            <div class="h-48 w-full rounded-2xl bg-slate-800/50 border border-slate-700/50 flex flex-col items-center justify-center p-6 text-center">
+              <svg class="w-12 h-12 text-slate-500 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+              </svg>
+              <span class="text-xs uppercase font-medium text-slate-500">Tasarım Kiti</span>
+            </div>
+            <div class="mt-6">
+              <h3 class="text-xl font-bold text-white">SaaS Landing Page Figma UI Kiti</h3>
+              <p class="mt-3 text-slate-400 text-sm">
+                Modern dönüşüm odaklı web siteleri tasarlamak için 120+ hazır Figma bileşeni ve hazır şablon blokları.
+              </p>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-2xl font-bold text-white">₺590</span>
+            <span class="px-4 py-2 rounded-xl bg-slate-800 text-slate-400 text-sm font-semibold cursor-not-allowed">Yakında</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="ozellikler" class="py-20 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl font-bold text-white">Neden Dijital Ürünlerimizi Seçmelisiniz?</h2>
+        <p class="mt-3 text-slate-400">Zamandan tasarruf sağlayıp gelirinizi artırmanız için tasarlandı.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center mb-4">
+            ⚡
+          </div>
+          <h3 class="text-lg font-semibold text-white">Anında Teslimat & Erişim</h3>
+          <p class="mt-2 text-slate-400 text-sm">Satın aldığınız veya kullandığınız araçlara herhangi bir kurulum gerektirmeden tarayıcınızdan anında erişin.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center mb-4">
+            🔒
+          </div>
+          <h3 class="text-lg font-semibold text-white">Veri Güvenliği & Gizlilik</h3>
+          <p class="mt-2 text-slate-400 text-sm">Hesaplama araçlarımızdaki tüm veriler yerel olarak cihazınızda işlenir, sunuculara aktarılmaz.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-pink-600/20 text-pink-400 flex items-center justify-center mb-4">
+            🚀
+          </div>
+          <h3 class="text-lg font-semibold text-white">Sürekli Güncelleme</h3>
+          <p class="mt-2 text-slate-400 text-sm">Ürünlerimiz kullanıcı geri bildirimleriyle periyodik olarak optimize edilir ve yeni özellikler eklenir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-900 py-10 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-slate-500 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">DigiStore</span>
+        <span>© 2025. Tüm hakları saklıdır.</span>
+      </div>
+      <div class="flex gap-6">
+        <a href="urunler/urun1.html" class="hover:text-slate-300">Hesaplama Aracı</a>
+        <a href="#" class="hover:text-slate-300">Gizlilik Politikası</a>
+        <a href="#" class="hover:text-slate-300">Kullanım Koşulları</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
