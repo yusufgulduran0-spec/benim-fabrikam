@@ -16,7 +16,7 @@ jobs:
       - uses: mirrajabi/aider-github-action@v1.1.0
         with:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          model: gemini/gemini-2.5-flash
+          model: gemini/gemini-3.8-flash
           branch: main
           aider_args: >
             --yes
